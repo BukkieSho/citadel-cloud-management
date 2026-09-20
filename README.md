@@ -134,3 +134,8 @@ Found a bug in a Terraform snippet? Have a better pattern?
 ---
 
 *Updated daily by the Growth Monitor at 3:47pm CDT. Last article: #100 — The State of Cloud in Africa 2026.*
+
+<!-- architecture -->
+## Architecture
+
+![Architecture diagram](docs/architecture.svg)

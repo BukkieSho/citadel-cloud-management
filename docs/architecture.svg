@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 748" width="888" height="748" role="img" aria-label="citadel-cloud-management architecture">
+<title>citadel-cloud-management architecture</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect width="888" height="748" fill="#ffffff"/>
+<text x="24" y="34" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#0f172a">citadel-cloud-management</text>
+<text x="24" y="56" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#475569">Top-level components. Stack: HTML. Generated from the repository layout.</text>
+<rect x="24" y="80" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="38" y="104" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">citadel-content/</text>
+<text x="38" y="126" font-family="Consolas,monospace" font-size="12" fill="#334155">109 files</text>
+<text x="38" y="144" font-family="Consolas,monospace" font-size="12" fill="#334155">blog</text>
+<text x="38" y="162" font-family="Consolas,monospace" font-size="12" fill="#334155">social-media</text>
+<rect x="312" y="80" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="326" y="104" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">devto-ready/</text>
+<text x="326" y="126" font-family="Consolas,monospace" font-size="12" fill="#334155">15 files</text>
+<text x="326" y="144" font-family="Consolas,monospace" font-size="12" fill="#334155">01-production-vpc-terraform-devto.</text>
+<text x="326" y="162" font-family="Consolas,monospace" font-size="12" fill="#334155">01-production-vpc-terraform.md</text>
+<text x="326" y="180" font-family="Consolas,monospace" font-size="12" fill="#334155">02-azure-aks-enterprise.md</text>
+<text x="326" y="198" font-family="Consolas,monospace" font-size="12" fill="#334155">03-multi-cloud-landing-zone.md</text>
+<rect x="600" y="80" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="614" y="104" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">automation/</text>
+<text x="614" y="126" font-family="Consolas,monospace" font-size="12" fill="#334155">6 files</text>
+<text x="614" y="144" font-family="Consolas,monospace" font-size="12" fill="#334155">content-engine</text>
+<rect x="24" y="242" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="38" y="266" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">articles/</text>
+<text x="38" y="288" font-family="Consolas,monospace" font-size="12" fill="#334155">5 files</text>
+<text x="38" y="306" font-family="Consolas,monospace" font-size="12" fill="#334155">01-production-vpc-terraform.md</text>
+<text x="38" y="324" font-family="Consolas,monospace" font-size="12" fill="#334155">02-azure-aks-enterprise.md</text>
+<text x="38" y="342" font-family="Consolas,monospace" font-size="12" fill="#334155">03-multi-cloud-landing-zone.md</text>
+<text x="38" y="360" font-family="Consolas,monospace" font-size="12" fill="#334155">04-aws-waf-protection.md</text>
+<rect x="312" y="242" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="326" y="266" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">pr-submissions/</text>
+<text x="326" y="288" font-family="Consolas,monospace" font-size="12" fill="#334155">5 files</text>
+<text x="326" y="306" font-family="Consolas,monospace" font-size="12" fill="#334155">awesome-devops-submission.md</text>
+<text x="326" y="324" font-family="Consolas,monospace" font-size="12" fill="#334155">awesome-mcp-servers-submission.md</text>
+<text x="326" y="342" font-family="Consolas,monospace" font-size="12" fill="#334155">awesome-tf-submission.md</text>
+<text x="326" y="360" font-family="Consolas,monospace" font-size="12" fill="#334155">devhunt-submission.md</text>
+<rect x="600" y="242" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="614" y="266" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">social/</text>
+<text x="614" y="288" font-family="Consolas,monospace" font-size="12" fill="#334155">4 files</text>
+<text x="614" y="306" font-family="Consolas,monospace" font-size="12" fill="#334155">linkedin-posts.md</text>
+<text x="614" y="324" font-family="Consolas,monospace" font-size="12" fill="#334155">reddit-posts.md</text>
+<text x="614" y="342" font-family="Consolas,monospace" font-size="12" fill="#334155">twitter-threads.md</text>
+<text x="614" y="360" font-family="Consolas,monospace" font-size="12" fill="#334155">youtube-scripts.md</text>
+<rect x="24" y="404" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="38" y="428" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">seo/</text>
+<text x="38" y="450" font-family="Consolas,monospace" font-size="12" fill="#334155">3 files</text>
+<text x="38" y="468" font-family="Consolas,monospace" font-size="12" fill="#334155">keyword-clusters.md</text>
+<text x="38" y="486" font-family="Consolas,monospace" font-size="12" fill="#334155">newsletter-template.html</text>
+<text x="38" y="504" font-family="Consolas,monospace" font-size="12" fill="#334155">sitemap-config.json</text>
+<rect x="312" y="404" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="326" y="428" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">_includes/</text>
+<text x="326" y="450" font-family="Consolas,monospace" font-size="12" fill="#334155">1 files</text>
+<text x="326" y="468" font-family="Consolas,monospace" font-size="12" fill="#334155">seo-schema.html</text>
+<rect x="600" y="404" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="614" y="428" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">_layouts/</text>
+<text x="614" y="450" font-family="Consolas,monospace" font-size="12" fill="#334155">1 files</text>
+<text x="614" y="468" font-family="Consolas,monospace" font-size="12" fill="#334155">default.html</text>
+<rect x="24" y="566" width="270" height="144" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="38" y="590" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f172a">scripts/</text>
+<text x="38" y="612" font-family="Consolas,monospace" font-size="12" fill="#334155">1 files</text>
+<text x="38" y="630" font-family="Consolas,monospace" font-size="12" fill="#334155">setup-github-secret.sh</text>
+</svg>
