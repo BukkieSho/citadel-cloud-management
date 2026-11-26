@@ -24,7 +24,6 @@
     ]
   },
   "env": {
-    "RESEND_API_KEY": "re_VyxRSaxf_2jiSHxnoSN4cpcMxhz3EYEhp",
     "TZ": "America/Chicago"
   }
 }

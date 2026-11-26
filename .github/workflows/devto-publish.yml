@@ -25,13 +25,14 @@ jobs:
         if: github.event_name == 'push'
         id: find_new
         run: |
-          NEW_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- 'citadel-content/blog/*.md' 2>/dev/null || echo "")
+          NEW_FILES=$(git diff --diff-filter=A --name-only ${{ github.event.before }} ${{ github.sha }} -- 'citadel-content/blog/*.md' 2>/dev/null || echo "")
           echo "new_files=$NEW_FILES" >> $GITHUB_OUTPUT
           echo "New articles: $NEW_FILES"
 
       - name: Publish article to Dev.to
         env:
           DEV_TO_API_KEY: ${{ secrets.DEV_TO_API_KEY }}
+          ARTICLE_INPUT: ${{ github.event.inputs.article_number }}
         run: |
           if [ -z "$DEV_TO_API_KEY" ]; then
             echo "DEV_TO_API_KEY not set — skipping publish"
@@ -68,7 +69,7 @@ jobs:
               [ -f "$file" ] && publish_article "$file"
             done
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            ARTICLE_NUM="${{ github.event.inputs.article_number }}"
+            ARTICLE_NUM="$ARTICLE_INPUT"
             FILE=$(find citadel-content/blog -name "${ARTICLE_NUM}-*.md" 2>/dev/null | head -1)
             [ -f "$FILE" ] && publish_article "$FILE" || echo "Article $ARTICLE_NUM not found"
           fi

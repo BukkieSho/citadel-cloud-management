@@ -48,7 +48,7 @@ jobs:
           echo "## Pillar Coverage" >> $GITHUB_STEP_SUMMARY
           echo "| Pillar | Files |" >> $GITHUB_STEP_SUMMARY
           echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
-          for pillar in "aws\|eks\|vpc\|rds\|lambda\|cloudfront" "azure\|aks\|key.vault" "gke\|gcp\|vertex\|cloud.run" "mcp" "multi-cloud\|landing.zone" "bedrock\|ai\|agent\|llm\|rag" "security\|waf\|guardduty\|devsecops" "career\|certification"; do
+          for pillar in "aws\|eks\|vpc\|rds\|lambda\|cloudfront" "azure\|aks\|key.vault" "gke\|gcp\|vertex\|cloud.run" "mcp" "multi-cloud\|landing.zone" "bedrock\|\bai\b\|agent\|\bllm\b\|\brag\b" "security\|waf\|guardduty\|devsecops" "career\|certification"; do
             count=$(find citadel-content/blog articles -name "*.md" 2>/dev/null | xargs grep -ril "$pillar" 2>/dev/null | wc -l | tr -d ' ')
             echo "| $pillar | $count |" >> $GITHUB_STEP_SUMMARY
           done

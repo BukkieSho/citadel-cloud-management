@@ -19,7 +19,7 @@ echo ""
 BLOG_COUNT=$(find "$REPO_ROOT/citadel-content/blog" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 PIPELINE_COUNT=$(find "$REPO_ROOT/articles" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 SOCIAL_COUNT=$(find "$REPO_ROOT/citadel-content/social-media" -name "distribution-batch-*.md" 2>/dev/null | wc -l | tr -d ' ')
-TOTAL=$((BLOG_COUNT + PIPELINE_COUNT))
+TOTAL=$BLOG_COUNT  # articles/ holds copies of blog posts, do not count twice
 
 echo "📊 Content Metrics:"
 echo "  Blog articles:      $BLOG_COUNT (target: 100)"
@@ -36,7 +36,7 @@ declare -A PILLARS=(
   ["GCP Infrastructure"]="gcp|gke|vertex|cloud-run|bigquery|cloud-sql"
   ["MCP Servers"]="mcp"
   ["Multi-Cloud"]="multi-cloud|landing-zone"
-  ["AI/ML Engineering"]="bedrock|agentforge|ai-agent|rag|llm"
+  ["AI/ML Engineering"]="bedrock|agentforge|ai-agent|\brag\b|\bllm\b"
   ["DevSecOps"]="security|waf|guardduty|devsecops"
   ["Career"]="career|certification|cert-guide"
 )
@@ -44,7 +44,7 @@ P0_GAPS=()
 for pillar in "${!PILLARS[@]}"; do
   pattern="${PILLARS[$pillar]}"
   count=$(find "$REPO_ROOT/citadel-content/blog" "$REPO_ROOT/articles" -name "*.md" 2>/dev/null | \
-    xargs grep -il "$pattern" 2>/dev/null | wc -l | tr -d ' ')
+    xargs grep -Eil "$pattern" 2>/dev/null | wc -l | tr -d ' ')
   status=$([ "$count" -eq 0 ] && echo "🔴 P0 GAP" || echo "✅ ($count articles)")
   echo "  $pillar: $status"
   [ "$count" -eq 0 ] && P0_GAPS+=("$pillar")
