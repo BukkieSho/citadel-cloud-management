@@ -5,12 +5,6 @@ on:
     # 3:47pm CDT = 20:47 UTC
     - cron: '47 20 * * *'
   workflow_dispatch:
-    inputs:
-      send_email:
-        description: 'Send email report'
-        required: false
-        default: 'true'
-        type: boolean
 
 jobs:
   daily-monitor:
@@ -83,35 +77,6 @@ jobs:
           git add automation/content-engine/GROWTH-DASHBOARD.md
           git diff --cached --quiet || git commit -m "chore: daily monitor update [$DATE]"
           git push origin HEAD
-
-      - name: Send daily email report
-        if: ${{ inputs.send_email != 'false' }}
-        env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-        run: |
-          DATE=${{ steps.metrics.outputs.date }}
-          BLOG_COUNT=${{ steps.metrics.outputs.blog_count }}
-          PIPELINE_COUNT=${{ steps.metrics.outputs.pipeline_count }}
-          SOCIAL_COUNT=${{ steps.metrics.outputs.social_count }}
-          TOTAL=${{ steps.metrics.outputs.total_articles }}
-
-          if [ -z "$RESEND_API_KEY" ]; then
-            echo "RESEND_API_KEY not set — skipping email"
-            exit 0
-          fi
-
-          STATUS_ICON="BEHIND TARGET"
-          [ "$TOTAL" -ge 100 ] && STATUS_ICON="ON TRACK"
-
-          curl -sf -X POST 'https://api.resend.com/emails' \
-            -H "Authorization: Bearer $RESEND_API_KEY" \
-            -H 'Content-Type: application/json' \
-            -d "{
-              \"from\": \"Citadel Growth Monitor <onboarding@resend.dev>\",
-              \"to\": [\"citadelcloudmanagement@gmail.com\"],
-              \"subject\": \"[Citadel Growth] Daily Report - $DATE\",
-              \"html\": \"<h2>Citadel Cloud Management Growth Report</h2><p><strong>Date:</strong> $DATE CDT</p><h3>Metrics</h3><table border=1 cellpadding=8><tr><th>Metric</th><th>Value</th><th>Target</th></tr><tr><td>Blog Articles</td><td>$BLOG_COUNT</td><td>100</td></tr><tr><td>Pipeline Articles</td><td>$PIPELINE_COUNT</td><td>20</td></tr><tr><td>Social Batches</td><td>$SOCIAL_COUNT</td><td>10</td></tr><tr><td><strong>Total</strong></td><td><strong>$TOTAL</strong></td><td><strong>100</strong></td></tr></table><p>Status: $STATUS_ICON</p><p><a href='https://github.com/kogunlowo123/citadel-cloud-management'>View Repository</a></p>\"
-            }" && echo "Email sent" || echo "Email failed — check RESEND_API_KEY and api.resend.com allowlist"
 
   alert-p0-gaps:
     name: Alert on P0 Content Gaps

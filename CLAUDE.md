@@ -39,12 +39,11 @@ The scheduled monitor runs at 3:47pm CDT (America/Chicago) and performs:
 ## CRITICAL: Network Policy Requirements
 
 The monitoring routine REQUIRES these domains to be whitelisted in the Claude Code
-session's egress policy. Without them, SEO checks and email reports fail.
+session's egress policy. Without them, SEO checks fail.
 
 **Required domains:**
 - `www.citadelcloudmanagement.com` — SEO health checks
 - `citadelcloudmanagement.com` — Website access
-- `api.resend.com` — Email delivery (Resend API)
 
 **How to fix:**
 1. Go to https://claude.ai/code/environments
@@ -53,15 +52,6 @@ session's egress policy. Without them, SEO checks and email reports fail.
 4. Re-run the monitoring session
 
 See: https://code.claude.com/docs/en/claude-code-on-the-web#network-access
-
-## Resend API
-
-Email reports use Resend. Key: stored in environment variable RESEND_API_KEY.
-From: Citadel Growth Monitor <onboarding@resend.dev>
-To: citadelcloudmanagement@gmail.com
-
-To add the key: set RESEND_API_KEY=<your-resend-api-key> in your
-Claude Code environment settings at https://claude.ai/code/environments
 
 ## Content Targets
 
