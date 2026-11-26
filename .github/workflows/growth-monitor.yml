@@ -57,7 +57,7 @@ jobs:
         id: pillars
         run: |
           gaps=""
-          for pillar in "aws\|eks\|vpc\|rds\|lambda" "azure\|aks\|key.vault" "gke\|gcp\|vertex" "mcp" "multi-cloud\|landing.zone" "bedrock\|ai\|agent\|rag" "security\|waf\|guardduty" "career\|certification"; do
+          for pillar in "aws\|eks\|vpc\|rds\|lambda" "azure\|aks\|key.vault" "gke\|gcp\|vertex" "mcp" "multi-cloud\|landing.zone" "bedrock\|\bai\b\|agent\|\brag\b" "security\|waf\|guardduty" "career\|certification"; do
             count=$(find citadel-content/blog articles -name "*.md" 2>/dev/null | xargs grep -ril "$pillar" 2>/dev/null | wc -l | tr -d ' ')
             if [ "$count" -eq 0 ]; then
               gaps="${gaps}${pillar} "

@@ -43,16 +43,6 @@ jobs:
           echo "| Pipeline articles | $PIPELINE_COUNT | 20 |" >> $GITHUB_STEP_SUMMARY
           echo "| Social batches | $SOCIAL_COUNT | 10 |" >> $GITHUB_STEP_SUMMARY
 
-      - name: Check pillar coverage
-        run: |
-          echo "## Pillar Coverage" >> $GITHUB_STEP_SUMMARY
-          echo "| Pillar | Files |" >> $GITHUB_STEP_SUMMARY
-          echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
-          for pillar in "aws\|eks\|vpc\|rds\|lambda\|cloudfront" "azure\|aks\|key.vault" "gke\|gcp\|vertex\|cloud.run" "mcp" "multi-cloud\|landing.zone" "bedrock\|\bai\b\|agent\|\bllm\b\|\brag\b" "security\|waf\|guardduty\|devsecops" "career\|certification"; do
-            count=$(find citadel-content/blog articles -name "*.md" 2>/dev/null | xargs grep -ril "$pillar" 2>/dev/null | wc -l | tr -d ' ')
-            echo "| $pillar | $count |" >> $GITHUB_STEP_SUMMARY
-          done
-
       - name: Validate markdown
         run: |
           error_count=0
