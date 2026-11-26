@@ -12,8 +12,7 @@ Personal repos: https://github.com/kogunlowo123
 ```
 citadel-cloud-management/
 ├── automation/content-engine/   # Monitoring scripts and dashboard
-│   ├── GROWTH-DASHBOARD.md      # Daily metrics (updated by monitor)
-│   └── monitor.sh               # Monitoring helper scripts
+│   └── GROWTH-DASHBOARD.md      # Daily metrics (updated by monitor)
 ├── citadel-content/
 │   ├── blog/                    # Article pipeline (target: 100+ articles)
 │   └── social-media/            # Distribution batches
